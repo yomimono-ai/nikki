@@ -93,10 +93,11 @@ p {
 a {
 	color: var(--ink);
 	text-decoration: none;
-	transition: color 0.15s;
+	transition: color 0.15s ease, filter 0.15s ease;
 }
-a:hover {
+a:hover {	
 	color: var(--pink);
+	filter: brightness(0.92);
 }
 
 strong,
