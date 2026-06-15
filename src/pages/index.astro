@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { readingStats } from '../utils/readingTime';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -88,6 +89,10 @@ function excerpt(body = '', limit = 400) {
 				font-family: var(--mono);
 				font-size: 13px;
 				letter-spacing: 0.05em;
+			}
+			.dot {
+				margin: 0 0.5em;
+				color: var(--ink-mute);
 			}
 			.featured-description {
 				margin: 16px 0 0;
@@ -207,6 +212,8 @@ function excerpt(body = '', limit = 400) {
 					<h2 class="featured-title">{featured.data.title}</h2>
 					<p class="featured-date">
 						<FormattedDate date={featured.data.pubDate} />
+						<span class="dot" aria-hidden="true">·</span>
+						{readingStats(featured.body).readingTime} min read
 					</p>
 					<p class="featured-description">{excerpt(featured.body)}</p>
 					<span class="read-all">Read post <span aria-hidden="true">→</span></span>
@@ -223,6 +230,8 @@ function excerpt(body = '', limit = 400) {
 									<h4 class="title">{post.data.title}</h4>
 									<p class="date">
 										<FormattedDate date={post.data.pubDate} />
+										<span class="dot" aria-hidden="true">·</span>
+										{readingStats(post.body).readingTime} min read
 									</p>
 								</a>
 							</li>
