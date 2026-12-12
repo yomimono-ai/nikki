@@ -24,7 +24,7 @@ Astro static site for the Yomimono blog, published to GitHub Pages at `blog.yomi
 ## Conventions
 
 - Container widths: header uses `max-width: 1080px`; main content/footer inner uses `max-width: 720px`. Keep these aligned when adding chrome.
-- Brand pink is `var(--pink)` (`#ee5d7a`); the logo SVG fill is intentionally near-identical.
+- Brand pink is `var(--pink)` (`#eb5573`); the logo SVGs (`public/logo.svg`, `public/logo_full.svg`) use the same value.
 - Drafts: set `draft: true` in post frontmatter to hide a post; remove it to publish.
 
 ## Deploy
